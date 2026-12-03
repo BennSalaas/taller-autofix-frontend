@@ -1,4 +1,4 @@
-# taller-mecanico-frontend
+# AutoFix Frontend
 
 src/
 ├── api/             # apiFetch.js (base URL http://localhost:8080/api)
