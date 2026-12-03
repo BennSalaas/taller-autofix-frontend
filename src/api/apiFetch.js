@@ -19,7 +19,7 @@ export async function apiFetch(path, options = {}) {
     }
 
     const text = await res.text();
-    let data = null;
+    let data;
     try { data = text ? JSON.parse(text) : null; } catch { data = text; }
 
     if (!res.ok) throw new Error(data?.message || `Error ${res.status}`);
