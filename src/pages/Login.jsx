@@ -13,7 +13,7 @@ export default function Login() {
         try {
             const data = await apiFetch('/api/auth/login', { method: 'POST', body: JSON.stringify(form) });
             localStorage.setItem('token', data.token);
-            navigate('/sucursales');
+            navigate('/');
         } catch (err) {
             setError(err.message);
         }

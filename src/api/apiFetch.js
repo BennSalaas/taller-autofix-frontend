@@ -1,10 +1,12 @@
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080';
 
 export async function apiFetch(path, options = {}) {
+    // Acepta "/clientes" y "/api/clientes"
+    const ruta = path.startsWith('/api/') ? path : `/api${path}`;
     const token = localStorage.getItem('token');
-    const isAuth = path.startsWith('/api/auth');
+    const isAuth = ruta.startsWith('/api/auth');
 
-    const res = await fetch(API_URL + path, {
+    const res = await fetch(API_URL + ruta, {
         ...options,
         headers: {
             'Content-Type': 'application/json',
