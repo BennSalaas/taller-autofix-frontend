@@ -1,16 +1,25 @@
-# React + Vite
+# Taller Mecánico & Repuestos AutoFix
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación Full Stack para la gestión integral de un taller mecánico y venta de repuestos en línea, desarrollada con **Spring Boot 3 (Java 21)**, **H2 Database** y **React (Vite + Bootstrap 5)**.
 
-Currently, two official plugins are available:
+## Características Principales
+- **Portada Comercial y Catálogo Público:** Visualización en tiempo real de repuestos, servicios de taller y sucursales sin necesidad de registro previo.
+- **Carrito de Compras y Checkout Real:** Control de stock máximo por producto, cálculo automático de Subtotal e IVA (19%), formulario de compra, emisión de comprobante electrónico y descuento real de inventario en base de datos H2.
+- **Control de Acceso por Roles (`ADMIN` / `CLIENTE`):**
+  - **Administrador:** Gestión completa (CRUD) de Repuestos, Servicios, Sucursales, Mecánicos, Clientes, Vehículos y Órdenes de Trabajo.
+  - **Cliente:** Navegación del catálogo, compras en el carrito y consulta en modo lectura.
+- **Base de Datos Precargada (`DataSeeder`):** Al iniciar el backend se crean automáticamente las 8 tablas relacionales en H2 y se cargan datos iniciales de prueba.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Credenciales de Prueba
+| Rol | Usuario | Contraseña | Permisos |
+| :--- | :--- | :--- | :--- |
+| **Administrador** | `admin` | `admin123` | CRUD completo de inventario, catálogo y taller |
+| **Cliente** | `cliente` | `cliente123` | Compra de repuestos y consulta de catálogo |
 
-## React Compiler
+## Instrucciones de Ejecución
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### 1. Backend (Spring Boot)
+Requisitos: **JDK 21** instalado.
+```bash
+cd taller-autofix-backend
+./mvnw spring-boot:run
