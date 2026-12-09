@@ -1,7 +1,9 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
+import { CartProvider } from './context/CartContext';
 import Layout from './components/Layout';
 import Login from './pages/Login';
 import Inicio from './pages/Inicio';
+import CarritoPage from './pages/CarritoPage';
 
 // --- Módulo 1 ---
 import SucursalesPage from './pages/catalogo/SucursalesPage';
@@ -19,26 +21,29 @@ import DetalleRepuestosPage from './pages/taller/DetalleRepuestosPage';
 
 export default function App() {
     return (
-        <Routes>
-            <Route path="/login" element={<Login />} />
-            <Route element={<Layout />}>
-                <Route path="/" element={<Inicio />} />
+        <CartProvider>
+            <Routes>
+                <Route path="/login" element={<Login />} />
+                <Route element={<Layout />}>
+                    <Route path="/" element={<Inicio />} />
+                    <Route path="/carrito" element={<CarritoPage />} />
 
-                {/* --- Módulo 1 --- */}
-                <Route path="/sucursales" element={<SucursalesPage />} />
-                <Route path="/mecanicos" element={<MecanicosPage />} />
-                <Route path="/servicios" element={<ServiciosPage />} />
-                <Route path="/repuestos" element={<RepuestosPage />} />
-                {/* --- Fin Módulo 1 --- */}
+                    {/* --- Módulo 1 --- */}
+                    <Route path="/sucursales" element={<SucursalesPage />} />
+                    <Route path="/mecanicos" element={<MecanicosPage />} />
+                    <Route path="/servicios" element={<ServiciosPage />} />
+                    <Route path="/repuestos" element={<RepuestosPage />} />
+                    {/* --- Fin Módulo 1 --- */}
 
-                {/* --- Módulo 2 --- */}
-                <Route path="/clientes" element={<ClientesPage />} />
-                <Route path="/vehiculos" element={<VehiculosPage />} />
-                <Route path="/ordenes" element={<OrdenesPage />} />
-                <Route path="/detalle-repuestos" element={<DetalleRepuestosPage />} />
-                {/* --- Fin Módulo 2 --- */}
-            </Route>
-            <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+                    {/* --- Módulo 2 --- */}
+                    <Route path="/clientes" element={<ClientesPage />} />
+                    <Route path="/vehiculos" element={<VehiculosPage />} />
+                    <Route path="/ordenes" element={<OrdenesPage />} />
+                    <Route path="/detalle-repuestos" element={<DetalleRepuestosPage />} />
+                    {/* --- Fin Módulo 2 --- */}
+                </Route>
+                <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+        </CartProvider>
     );
 }

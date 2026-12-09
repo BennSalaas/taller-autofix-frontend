@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { apiFetch } from '../api/apiFetch';
 
 export default function CrudPage({ titulo, endpoint, campos }) {
+    const esAdmin = localStorage.getItem('rol') === 'ADMIN';
     const vacio = Object.fromEntries(campos.map((c) => [c.name, c.type === 'checkbox' ? true : '']));
     const [items, setItems] = useState([]);
     const [form, setForm] = useState(vacio);
@@ -45,45 +46,78 @@ export default function CrudPage({ titulo, endpoint, campos }) {
 
     return (
         <>
-            <h3>{titulo}</h3>
+            <div className="d-flex justify-content-between align-items-center mb-3">
+                <h3>{titulo}</h3>
+                {!esAdmin && <span className="badge bg-secondary">Modo solo lectura (Cliente)</span>}
+            </div>
+
             {error && <div className="alert alert-danger">{error}</div>}
 
-            <form className="row g-2 mb-4" onSubmit={guardar}>
-                {campos.map((c) => (
-                    <div className="col-md-4" key={c.name}>
-                        <label className="form-label d-block">{c.label}</label>
-                        {c.type === 'checkbox' ? (
-                            <input type="checkbox" className="form-check-input" checked={!!form[c.name]}
-                                   onChange={(e) => setForm({ ...form, [c.name]: e.target.checked })} />
-                        ) : (
-                            <input className="form-control" type={c.type || 'text'} required={!c.opcional}
-                                   min={c.type === 'number' ? 0 : undefined} step={c.step}
-                                   value={form[c.name]}
-                                   onChange={(e) => setForm({ ...form, [c.name]: e.target.value })} />
+            {esAdmin && (
+                <form className="row g-2 mb-4 card card-body bg-light" onSubmit={guardar}>
+                    <h6 className="mb-2">{editId ? 'Editar registro' : 'Agregar nuevo registro'}</h6>
+                    {campos.map((c) => (
+                        <div className="col-md-4" key={c.name}>
+                            <label className="form-label d-block">{c.label}</label>
+                            {c.type === 'checkbox' ? (
+                                <input
+                                    type="checkbox"
+                                    className="form-check-input"
+                                    checked={!!form[c.name]}
+                                    onChange={(e) => setForm({ ...form, [c.name]: e.target.checked })}
+                                />
+                            ) : (
+                                <input
+                                    className="form-control"
+                                    type={c.type || 'text'}
+                                    required={!c.opcional}
+                                    min={c.type === 'number' ? 0 : undefined}
+                                    step={c.step}
+                                    value={form[c.name]}
+                                    onChange={(e) => setForm({ ...form, [c.name]: e.target.value })}
+                                />
+                            )}
+                        </div>
+                    ))}
+                    <div className="col-12 mt-3">
+                        <button className="btn btn-primary me-2">{editId ? 'Actualizar' : 'Crear'}</button>
+                        {editId && (
+                            <button type="button" className="btn btn-secondary" onClick={limpiar}>
+                                Cancelar
+                            </button>
                         )}
                     </div>
-                ))}
-                <div className="col-12">
-                    <button className="btn btn-primary me-2">{editId ? 'Actualizar' : 'Crear'}</button>
-                    {editId && <button type="button" className="btn btn-secondary" onClick={limpiar}>Cancelar</button>}
-                </div>
-            </form>
+                </form>
+            )}
 
             <div className="table-responsive">
                 <table className="table table-striped align-middle">
                     <thead>
-                    <tr>{campos.map((c) => <th key={c.name}>{c.label}</th>)}<th>Acciones</th></tr>
+                    <tr>
+                        {campos.map((c) => (
+                            <th key={c.name}>{c.label}</th>
+                        ))}
+                        {esAdmin && <th>Acciones</th>}
+                    </tr>
                     </thead>
                     <tbody>
                     {items.map((item) => (
                         <tr key={item.id}>
                             {campos.map((c) => (
-                                <td key={c.name}>{c.type === 'checkbox' ? (item[c.name] ? 'Sí' : 'No') : item[c.name]}</td>
+                                <td key={c.name}>
+                                    {c.type === 'checkbox' ? (item[c.name] ? 'Sí' : 'No') : item[c.name]}
+                                </td>
                             ))}
-                            <td className="text-nowrap">
-                                <button className="btn btn-sm btn-warning me-1" onClick={() => editar(item)}>Editar</button>
-                                <button className="btn btn-sm btn-danger" onClick={() => eliminar(item.id)}>Eliminar</button>
-                            </td>
+                            {esAdmin && (
+                                <td className="text-nowrap">
+                                    <button className="btn btn-sm btn-warning me-1" onClick={() => editar(item)}>
+                                        Editar
+                                    </button>
+                                    <button className="btn btn-sm btn-danger" onClick={() => eliminar(item.id)}>
+                                        Eliminar
+                                    </button>
+                                </td>
+                            )}
                         </tr>
                     ))}
                     </tbody>
