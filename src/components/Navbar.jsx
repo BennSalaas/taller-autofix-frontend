@@ -17,7 +17,7 @@ export default function Navbar() {
     };
 
     return (
-        <nav className="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm px-4">
+        <nav className="navbar navbar-expand-lg navbar-dark af-navbar shadow-sm px-4">
             <div className="container-fluid">
                 <Link to="/" className="navbar-brand fw-bold d-flex align-items-center gap-2">
                     <span className="badge bg-warning text-dark">AUTOFIX</span>

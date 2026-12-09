@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { obtenerImagenRepuesto, FALLBACK_IMG } from '../../utils/imagenes';
 import { Link } from 'react-router-dom';
 import { apiFetch } from '../../api/apiFetch';
 import { useCart } from '../../context/CartContext';
@@ -181,6 +182,18 @@ export default function RepuestosPage() {
             <div className="table-responsive">
                 <table className="table table-hover align-middle border">
                     <thead className="table-dark">
+
+                    <td>
+                        <img
+                            src={obtenerImagenRepuesto(r.nombre)}
+                            alt={r.nombre}
+                            width="56"
+                            height="42"
+                            className="rounded object-fit-cover border"
+                            onError={(e) => { e.currentTarget.src = FALLBACK_IMG; }}
+                        />
+                    </td>
+
                     <tr>
                         <th>Código</th>
                         <th>Producto</th>

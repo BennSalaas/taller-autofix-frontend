@@ -1,0 +1,91 @@
+:root {
+    --af-dark: #12161f;
+    --af-dark-soft: #1e2533;
+    --af-accent: #f59e0b;
+    --af-accent-hover: #d97706;
+    --af-bg: #f4f6f9;
+}
+
+body {
+    background-color: var(--af-bg);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* Navbar y branding */
+.af-navbar {
+    background: linear-gradient(90deg, var(--af-dark) 0%, var(--af-dark-soft) 100%);
+    border-bottom: 3px solid var(--af-accent);
+}
+
+/* Hero principal con imagen de fondo oscurecida */
+.af-hero {
+    position: relative;
+    border-radius: 1rem;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    min-height: 360px;
+    display: flex;
+    align-items: center;
+}
+
+.af-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(18, 22, 31, 0.92) 0%, rgba(18, 22, 31, 0.72) 60%, rgba(18, 22, 31, 0.45) 100%);
+}
+
+.af-hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+/* Tarjetas de productos y servicios */
+.af-card {
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 0.85rem;
+    overflow: hidden;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+    background: #ffffff;
+}
+
+.af-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(18, 22, 31, 0.12) !important;
+}
+
+.af-card-img {
+    height: 170px;
+    width: 100%;
+    object-fit: cover;
+    background-color: #e9ecef;
+}
+
+.af-service-img {
+    height: 145px;
+    width: 100%;
+    object-fit: cover;
+}
+
+/* Botón principal estilo AutoFix */
+.btn-autofix {
+    background-color: var(--af-accent);
+    color: #111827;
+    font-weight: 700;
+    border: none;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-autofix:hover {
+    background-color: var(--af-accent-hover);
+    color: #111827;
+    transform: translateY(-1px);
+}
+
+/* Franja de confianza (beneficios) */
+.af-trust-bar {
+    background: #ffffff;
+    border-radius: 0.85rem;
+    border-left: 4px solid var(--af-accent);
+}
