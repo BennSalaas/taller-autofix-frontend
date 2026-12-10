@@ -18,6 +18,12 @@ import ClientesPage from './pages/taller/ClientesPage';
 import VehiculosPage from './pages/taller/VehiculosPage';
 import OrdenesPage from './pages/taller/OrdenesPage';
 import DetalleRepuestosPage from './pages/taller/DetalleRepuestosPage';
+import OrdenMecanicoPage from './pages/mecanico/OrdenMecanicoPage';
+import MisOrdenesPage from './pages/cliente/MisOrdenesPage';
+import PagarPage from './pages/cliente/PagarPage';
+import PagoExitosoPage from './pages/cliente/PagoExitosoPage';
+import PagoFallidoPage from './pages/cliente/PagoFallidoPage';
+import MisSolicitudesPage from './pages/cliente/MisSolicitudesPage';
 
 export default function App() {
     return (
@@ -35,10 +41,16 @@ export default function App() {
 
                 <Route element={<RutaProtegida roles={['CLIENTE', 'ADMIN']} />}>
                     <Route path="/mecanico-movil" element={<MecanicoMovilPage />} />
+                    <Route path="/cliente/ordenes" element={<MisOrdenesPage />} />
+                    <Route path="/cliente/solicitudes" element={<MisSolicitudesPage />} />
+                    <Route path="/cliente/pagar/:id" element={<PagarPage />} />
+                    <Route path="/cliente/pago-exitoso/:id" element={<PagoExitosoPage />} />
+                    <Route path="/cliente/pago-fallido/:id" element={<PagoFallidoPage />} />
                 </Route>
 
                 <Route element={<RutaProtegida rol="MECANICO" />}>
                     <Route path="/mecanico" element={<PanelMecanico />} />
+                    <Route path="/mecanico/orden/:id" element={<OrdenMecanicoPage />} />
                 </Route>
 
                 <Route element={<RutaProtegida rol="ADMIN" />}>

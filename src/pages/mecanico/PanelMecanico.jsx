@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { apiFetch } from '../../api/apiFetch';
 import SolicitudesMovil from '../../components/SolicitudesMovil';
 import { clp } from '../../utils/formato';
@@ -48,13 +49,14 @@ function MisOrdenes() {
                         <th>Diagnóstico</th>
                         <th className="text-end">Total</th>
                         <th>Estado</th>
+                        <th></th>
                     </tr>
                     </thead>
                     <tbody>
                     {cargando ? (
-                        <tr><td colSpan={7} className="text-center text-muted py-4">Cargando...</td></tr>
+                        <tr><td colSpan={8} className="text-center text-muted py-4">Cargando...</td></tr>
                     ) : ordenes.length === 0 ? (
-                        <tr><td colSpan={7} className="text-center text-muted py-4">No tienes órdenes asignadas.</td></tr>
+                        <tr><td colSpan={8} className="text-center text-muted py-4">No tienes órdenes asignadas.</td></tr>
                     ) : (
                         ordenes.map((o) => (
                             <tr key={o.id}>
@@ -70,10 +72,18 @@ function MisOrdenes() {
                                     <select
                                         className="form-select form-select-sm"
                                         value={o.estado}
+                                        disabled={o.estado === 'Pagada'}
                                         onChange={(e) => cambiarEstado(o.id, e.target.value)}
                                     >
-                                        {ESTADOS_ORDEN.map((e) => <option key={e}>{e}</option>)}
+                                        {(ESTADOS_ORDEN.includes(o.estado) ? ESTADOS_ORDEN : [...ESTADOS_ORDEN, o.estado]).map((e) => (
+                                            <option key={e}>{e}</option>
+                                        ))}
                                     </select>
+                                </td>
+                                <td className="text-nowrap">
+                                    <Link to={`/mecanico/orden/${o.id}`} className="btn btn-sm btn-outline-dark">
+                                        Repuestos y cobro
+                                    </Link>
                                 </td>
                             </tr>
                         ))
