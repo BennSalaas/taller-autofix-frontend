@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { apiFetch } from '../api/apiFetch';
 
 const ESTADOS = ['Pendiente', 'En camino', 'Atendida', 'Cancelada'];
@@ -10,6 +11,7 @@ const COLOR = {
 };
 
 export default function SolicitudesMovil() {
+    const esMecanico = localStorage.getItem('rol') === 'MECANICO';
     const [solicitudes, setSolicitudes] = useState([]);
     const [servicios, setServicios] = useState({});
     const [error, setError] = useState('');
@@ -25,14 +27,25 @@ export default function SolicitudesMovil() {
             .catch(() => {});
     }, []);
 
+    const reemplazar = (actualizada) =>
+        setSolicitudes((prev) => prev.map((s) => (s.id === actualizada.id ? actualizada : s)));
+
     const cambiarEstado = async (id, estado) => {
         setError('');
         try {
-            const actualizada = await apiFetch(`/api/solicitudes-movil/${id}/estado`, {
+            reemplazar(await apiFetch(`/api/solicitudes-movil/${id}/estado`, {
                 method: 'PATCH',
                 body: JSON.stringify({ estado }),
-            });
-            setSolicitudes((prev) => prev.map((s) => (s.id === id ? actualizada : s)));
+            }));
+        } catch (err) {
+            setError(err.message);
+        }
+    };
+
+    const aceptar = async (id) => {
+        setError('');
+        try {
+            reemplazar(await apiFetch(`/api/mecanico/solicitudes/${id}/aceptar`, { method: 'POST' }));
         } catch (err) {
             setError(err.message);
         }
@@ -79,15 +92,26 @@ export default function SolicitudesMovil() {
                                 <td>{servicios[s.servicioId] || 'Otro / No sé'}</td>
                                 <td>{s.direccion}</td>
                                 <td>{s.descripcion}</td>
-                                <td style={{ minWidth: 150 }}>
+                                <td style={{ minWidth: 170 }}>
                                     <span className={`badge bg-${COLOR[s.estado] || 'secondary'} mb-1`}>{s.estado}</span>
-                                    <select
-                                        className="form-select form-select-sm"
-                                        value={s.estado}
-                                        onChange={(e) => cambiarEstado(s.id, e.target.value)}
-                                    >
-                                        {ESTADOS.map((e) => <option key={e}>{e}</option>)}
-                                    </select>
+                                    {esMecanico && s.estado === 'Pendiente' ? (
+                                        <button className="btn btn-sm btn-autofix fw-bold w-100" onClick={() => aceptar(s.id)}>
+                                            Aceptar servicio
+                                        </button>
+                                    ) : (
+                                        <select
+                                            className="form-select form-select-sm"
+                                            value={s.estado}
+                                            onChange={(e) => cambiarEstado(s.id, e.target.value)}
+                                        >
+                                            {ESTADOS.map((e) => <option key={e}>{e}</option>)}
+                                        </select>
+                                    )}
+                                    {esMecanico && s.ordenId && (
+                                        <Link to={`/mecanico/orden/${s.ordenId}`} className="btn btn-sm btn-outline-dark w-100 mt-1">
+                                            Repuestos y cobro
+                                        </Link>
+                                    )}
                                 </td>
                             </tr>
                         ))

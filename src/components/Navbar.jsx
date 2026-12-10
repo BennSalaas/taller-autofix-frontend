@@ -1,6 +1,31 @@
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { TELEFONO_GRUA, TELEFONO_GRUA_LINK } from '../utils/contacto';
 
+function enlacesPorRol(rol, token) {
+    const base = [
+        { to: '/', label: 'Inicio', end: true },
+        { to: '/servicios', label: 'Servicios' },
+        { to: '/sucursales', label: 'Sucursales' },
+    ];
+    if (rol === 'ADMIN') {
+        return [...base, { to: '/admin', label: 'Panel de administración' }];
+    }
+    if (rol === 'MECANICO') {
+        return [
+            ...base,
+            { to: '/mecanico', label: 'Mi panel' },
+            { to: '/repuestos-usados', label: 'Repuestos usados' },
+        ];
+    }
+    const enlaces = [...base, { to: '/mecanico-movil', label: 'Mecánico móvil' }];
+    if (token) {
+        enlaces.push({ to: '/cliente/solicitudes', label: 'Mis solicitudes' });
+        enlaces.push({ to: '/cliente/ordenes', label: 'Mis órdenes' });
+        enlaces.push({ to: '/repuestos-usados', label: 'Repuestos usados' });
+    }
+    return enlaces;
+}
+
 export default function Navbar() {
     const navigate = useNavigate();
     const token = localStorage.getItem('token');
@@ -26,15 +51,11 @@ export default function Navbar() {
                 </Link>
 
                 <div className="navbar-nav me-auto ms-3 flex-row flex-wrap gap-3">
-                    <NavLink to="/" end className="nav-link">Inicio</NavLink>
-                    <NavLink to="/servicios" className="nav-link">Servicios</NavLink>
-                    <NavLink to="/sucursales" className="nav-link">Sucursales</NavLink>
-                    {token && (
-                        <NavLink to="/repuestos-usados" className="nav-link">Repuestos usados</NavLink>
-                    )}
-                    {!esMecanico && (
-                        <NavLink to="/mecanico-movil" className="nav-link">Mecánico móvil</NavLink>
-                    )}
+                    {enlacesPorRol(token ? rol : null, token).map((e) => (
+                        <NavLink key={e.to} to={e.to} end={e.end} className="nav-link">
+                            {e.label}
+                        </NavLink>
+                    ))}
                 </div>
 
                 <div className="d-flex align-items-center flex-wrap gap-2">
