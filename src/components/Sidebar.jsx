@@ -1,28 +1,27 @@
 import { NavLink } from 'react-router-dom';
 
 const Item = ({ to, children }) => (
-    <NavLink to={to} end className="nav-link">{children}</NavLink>
+    <NavLink to={to} className="nav-link">{children}</NavLink>
 );
 
 export default function Sidebar() {
     return (
-        <aside className="bg-light border-end p-3" style={{ width: 220 }}>
+        <aside className="af-sidebar bg-light border-end p-3">
             <nav className="nav nav-pills flex-column">
-                <Item to="/">Inicio</Item>
+                <small className="text-uppercase text-muted fw-bold mb-1">Operación</small>
+                <Item to="/admin/ordenes">Órdenes</Item>
+                <Item to="/admin/solicitudes">Solicitudes móviles</Item>
+                <Item to="/admin/detalle-repuestos">Detalle de repuestos</Item>
 
-                {/* --- Módulo 1 --- */}
-                <Item to="/sucursales">Sucursales</Item>
-                <Item to="/mecanicos">Mecánicos</Item>
-                <Item to="/servicios">Servicios</Item>
-                <Item to="/repuestos">Repuestos</Item>
-                {/* --- Fin Módulo 1 --- */}
+                <small className="text-uppercase text-muted fw-bold mt-3 mb-1">Personas</small>
+                <Item to="/admin/clientes">Clientes</Item>
+                <Item to="/admin/vehiculos">Vehículos</Item>
+                <Item to="/admin/mecanicos">Mecánicos</Item>
 
-                {/* --- Módulo 2 --- */}
-                <Item to="/clientes">Clientes</Item>
-                <Item to="/vehiculos">Vehículos</Item>
-                <Item to="/ordenes">Órdenes</Item>
-                <Item to="/detalle-repuestos">Detalle de repuestos</Item>
-                {/* --- Fin Módulo 2 --- */}
+                <small className="text-uppercase text-muted fw-bold mt-3 mb-1">Catálogo</small>
+                <Item to="/admin/servicios">Servicios</Item>
+                <Item to="/admin/repuestos">Repuestos</Item>
+                <Item to="/admin/sucursales">Sucursales</Item>
             </nav>
         </aside>
     );

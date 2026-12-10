@@ -1,0 +1,1 @@
+export const clp = (n) => `$${Number(n || 0).toLocaleString('es-CL')}`;

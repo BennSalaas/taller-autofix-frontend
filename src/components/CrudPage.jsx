@@ -45,10 +45,10 @@ export default function CrudPage({ titulo, endpoint, campos }) {
 
     return (
         <>
-            <h3>{titulo}</h3>
+            <h3 className="mb-3">{titulo}</h3>
             {error && <div className="alert alert-danger">{error}</div>}
 
-            <form className="row g-2 mb-4" onSubmit={guardar}>
+            <form className="row g-2 mb-4 bg-white border rounded p-3" onSubmit={guardar}>
                 {campos.map((c) => (
                     <div className="col-md-4" key={c.name}>
                         <label className="form-label d-block">{c.label}</label>
@@ -64,14 +64,14 @@ export default function CrudPage({ titulo, endpoint, campos }) {
                     </div>
                 ))}
                 <div className="col-12">
-                    <button className="btn btn-primary me-2">{editId ? 'Actualizar' : 'Crear'}</button>
+                    <button className="btn btn-autofix fw-semibold me-2">{editId ? 'Actualizar' : 'Crear'}</button>
                     {editId && <button type="button" className="btn btn-secondary" onClick={limpiar}>Cancelar</button>}
                 </div>
             </form>
 
             <div className="table-responsive">
-                <table className="table table-striped align-middle">
-                    <thead>
+                <table className="table table-striped align-middle border bg-white">
+                    <thead className="table-dark">
                     <tr>{campos.map((c) => <th key={c.name}>{c.label}</th>)}<th>Acciones</th></tr>
                     </thead>
                     <tbody>
