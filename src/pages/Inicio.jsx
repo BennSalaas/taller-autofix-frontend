@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { apiFetch } from '../api/apiFetch';
-import { HERO_IMG } from '../utils/imagenes';
+import { HERO_IMG } from '../utils/imagenes.js';
 import { clp } from '../utils/formato';
 import {
     HORARIO,
