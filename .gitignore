@@ -23,3 +23,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+identifier.sqlite
+*.sqlite
+.idea/
+coverage/

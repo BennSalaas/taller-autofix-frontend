@@ -6,6 +6,8 @@ function enlacesPorRol(rol, token) {
         { to: '/', label: 'Inicio', end: true },
         { to: '/servicios', label: 'Servicios' },
         { to: '/sucursales', label: 'Sucursales' },
+        { to: '/carrito', label: 'Carrito de repuestos' },
+        { to: '/contacto', label: 'Contacto' },
     ];
     if (rol === 'ADMIN') {
         return [...base, { to: '/admin', label: 'Panel de administración' }];

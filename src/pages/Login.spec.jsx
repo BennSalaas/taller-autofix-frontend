@@ -100,7 +100,7 @@ describe('Login', () => {
         fireEvent.click(screen.getByRole('button', { name: 'Iniciar sesión' }));
         await esperar(() => espia.calls.count() > 0);
         const [url, opciones] = espia.calls.mostRecent().args;
-        expect(url).toContain('/api/auth/login');
+        expect(url).toContain('/api/v1/auth/login');
         expect(opciones.method).toBe('POST');
     });
 });

@@ -1,10 +1,11 @@
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080';
 
 export async function apiFetch(path, options = {}) {
-    // Acepta "/clientes" y "/api/clientes"
-    const ruta = path.startsWith('/api/') ? path : `/api${path}`;
+    const ruta = path.startsWith('/api/')
+        ? path.replace('/api/', '/api/v1/')
+        : `/api/v1${path.startsWith('/') ? path : `/${path}`}`;
     const token = localStorage.getItem('token');
-    const isAuth = ruta.startsWith('/api/auth');
+    const isAuth = ruta.startsWith('/api/v1/auth');
 
     const res = await fetch(API_URL + ruta, {
         ...options,
@@ -26,4 +27,23 @@ export async function apiFetch(path, options = {}) {
 
     if (!res.ok) throw new Error(data?.message || `Error ${res.status}`);
     return data;
+}
+
+export function iniciarAutoRefresh(intervaloMs = 7 * 60 * 60 * 1000) {
+    return setInterval(async () => {
+        const token = localStorage.getItem('token');
+        if (!token) return;
+        try {
+            const res = await fetch(`${API_URL}/api/v1/auth/refresh`, {
+                method: 'POST',
+                headers: { Authorization: `Bearer ${token}` },
+            });
+            if (res.ok) {
+                const data = await res.json();
+                if (data.token) localStorage.setItem('token', data.token);
+            }
+        } catch {
+            return;
+        }
+    }, intervaloMs);
 }
