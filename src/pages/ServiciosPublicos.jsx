@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { apiFetch } from '../api/apiFetch';
-import { FALLBACK_IMG, obtenerImagenServicio } from '../utils/imagenes';
+import { FALLBACK_IMG, obtenerImagenServicio } from '../utils/imagenes.js';
 import { clp } from '../utils/formato';
 
 export default function ServiciosPublicos() {
