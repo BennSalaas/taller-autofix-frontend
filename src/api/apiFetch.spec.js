@@ -5,16 +5,16 @@ describe('apiFetch', () => {
     beforeEach(limpiarSesion);
     afterEach(limpiarSesion);
 
-    it('antepone /api cuando la ruta no lo trae', async () => {
+    it('antepone /api/v1 cuando la ruta no lo trae', async () => {
         const espia = spyOn(window, 'fetch').and.returnValue(respuestaJson([]));
         await apiFetch('/clientes');
-        expect(espia.calls.mostRecent().args[0]).toBe('http://localhost:8080/api/clientes');
+        expect(espia.calls.mostRecent().args[0]).toBe('http://localhost:8080/api/v1/clientes');
     });
 
-    it('no duplica /api cuando la ruta ya lo trae', async () => {
+    it('no duplica /api/v1 cuando la ruta ya lo trae', async () => {
         const espia = spyOn(window, 'fetch').and.returnValue(respuestaJson([]));
         await apiFetch('/api/clientes');
-        expect(espia.calls.mostRecent().args[0]).toBe('http://localhost:8080/api/clientes');
+        expect(espia.calls.mostRecent().args[0]).toBe('http://localhost:8080/api/v1/clientes');
     });
 
     it('envia el token Bearer cuando existe sesion', async () => {

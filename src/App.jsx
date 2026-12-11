@@ -24,12 +24,21 @@ import PagarPage from './pages/cliente/PagarPage';
 import PagoExitosoPage from './pages/cliente/PagoExitosoPage';
 import PagoFallidoPage from './pages/cliente/PagoFallidoPage';
 import MisSolicitudesPage from './pages/cliente/MisSolicitudesPage';
+import Contacto from './pages/Contacto';
+import CarritoRepuestos from './pages/CarritoRepuestos';
+import Nosotros from './pages/Nosotros';
+import { BlogsPage, BlogDetalle } from './pages/Blogs';
 
 export default function App() {
     return (
         <Routes>
+            <Route path="/contacto" element={<Contacto />} />
+            <Route path="/carrito" element={<CarritoRepuestos />} />
             <Route path="/login" element={<Login />} />
             <Route path="/registro" element={<Registro />} />
+            <Route path="/nosotros" element={<Nosotros />} />
+            <Route path="/blogs" element={<BlogsPage />} />
+            <Route path="/blogs/:id" element={<BlogDetalle />} />
             <Route element={<Layout />}>
                 <Route path="/" element={<Inicio />} />
                 <Route path="/servicios" element={<ServiciosPublicos />} />

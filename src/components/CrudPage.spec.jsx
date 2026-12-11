@@ -84,7 +84,7 @@ describe('CrudPage', () => {
         fireEvent.click(screen.getAllByText('Eliminar')[0]);
         await esperar(() => espia.calls.allArgs().some(([, o]) => o && o.method === 'DELETE'));
         const del = espia.calls.allArgs().find(([, o]) => o && o.method === 'DELETE');
-        expect(del[0]).toContain('/api/repuestos/1');
+        expect(del[0]).toContain('/api/v1/repuestos/1');
     });
 
     it('no elimina cuando el usuario cancela la confirmacion', async () => {

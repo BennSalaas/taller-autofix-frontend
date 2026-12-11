@@ -1,3 +1,29 @@
+import { validarCorreo, validarRun, validarPassword } from '../utils/validaciones';
+
+const [errores, setErrores] = useState({});
+
+const validadores = { correo: validarCorreo, run: validarRun, password: validarPassword };
+
+const cambiar = (campo) => (e) => {
+    const valor = e.target.value;
+    setForm({ ...form, [campo]: valor });
+    if (validadores[campo]) {
+        setErrores((prev) => ({ ...prev, [campo]: validadores[campo](valor) }));
+    }
+};
+
+const submit = (e) => {
+    e.preventDefault();
+    const nuevos = {
+        correo: validarCorreo(form.correo),
+        run: validarRun(form.run),
+        password: validarPassword(form.password),
+    };
+    setErrores(nuevos);
+    if (Object.values(nuevos).some(Boolean)) return;   // no envía si hay errores
+    // ...tu fetch actual
+};
+
 const DOMINIOS_PERMITIDOS = ['@duoc.cl', '@profesor.duoc.cl', '@gmail.com'];
 
 export function validarCorreo(correo) {

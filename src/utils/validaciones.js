@@ -74,3 +74,9 @@ export function validarTextoRequerido(texto, max = 100, etiqueta = 'Este campo')
   }
   return '';
 }
+
+export function validarUsuario(usuario) {
+  if (!usuario || usuario.trim() === '') return 'El usuario es obligatorio';
+  if (usuario.length < 3 || usuario.length > 30) return 'El usuario debe tener entre 3 y 30 caracteres';
+  return '';
+}

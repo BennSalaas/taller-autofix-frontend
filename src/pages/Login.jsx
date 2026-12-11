@@ -1,82 +1,77 @@
 import { useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { apiFetch } from '../api/apiFetch';
+import CampoForm from '../components/CampoForm';
+import { validarPassword, validarUsuario } from '../utils/validaciones';
+
+const DESTINO = { ADMIN: '/admin', MECANICO: '/mecanico' };
+const validadores = { username: validarUsuario, password: validarPassword };
 
 export default function Login() {
-    const [form, setForm] = useState({ username: '', password: '' });
-    const [error, setError] = useState('');
-    const [cargando, setCargando] = useState(false);
     const navigate = useNavigate();
-    const location = useLocation();
-    const desde = location.state?.from?.pathname;
-    const registrado = location.state?.registrado;
+    const [form, setForm] = useState({ username: '', password: '' });
+    const [errores, setErrores] = useState({});
+    const [error, setError] = useState('');
+
+    const cambiar = (campo) => (e) => {
+        const valor = e.target.value;
+        setForm((prev) => ({ ...prev, [campo]: valor }));
+        setErrores((prev) => ({ ...prev, [campo]: validadores[campo](valor) }));
+    };
 
     const submit = async (e) => {
         e.preventDefault();
         setError('');
-        setCargando(true);
+        const nuevos = {
+            username: validarUsuario(form.username),
+            password: validarPassword(form.password),
+        };
+        setErrores(nuevos);
+        if (Object.values(nuevos).some(Boolean)) return;
+
         try {
-            const data = await apiFetch('/api/auth/login', {
-                method: 'POST',
-                body: JSON.stringify(form),
-            });
-            const rol = data.rol || 'CLIENTE';
+            const data = await apiFetch('/auth/login', { method: 'POST', body: JSON.stringify(form) });
             localStorage.setItem('token', data.token);
-            localStorage.setItem('username', data.username || form.username);
-            localStorage.setItem('rol', rol);
-            const destino = rol === 'ADMIN' ? '/admin' : rol === 'MECANICO' ? '/mecanico' : '/';
-            navigate(desde || destino, { replace: true });
+            localStorage.setItem('username', data.username);
+            localStorage.setItem('rol', data.rol);
+            navigate(DESTINO[data.rol] || '/');
         } catch (err) {
-            setError(err.message || 'Credenciales inválidas');
-        } finally {
-            setCargando(false);
+            setError(err.message);
         }
     };
 
     return (
-        <div className="container mt-5" style={{ maxWidth: 420 }}>
-            <div className="card shadow-sm p-4">
-                <div className="text-center mb-3">
-                    <span className="badge bg-warning text-dark mb-2">AUTOFIX</span>
-                    <h4 className="mb-1">Acceso a Cuenta</h4>
-                    <p className="text-muted small">Ingresa tu usuario y contraseña</p>
-                </div>
-
-                {registrado && (
-                    <div className="alert alert-success py-2">Cuenta creada. Ya puedes iniciar sesión.</div>
-                )}
-                {error && <div className="alert alert-danger py-2">{error}</div>}
-
-                <form onSubmit={submit}>
-                    <div className="mb-3">
-                        <label className="form-label">Usuario</label>
-                        <input
-                            className="form-control"
-                            required
+        <div className="container py-5" style={{ maxWidth: 420 }}>
+            <div className="card shadow-sm">
+                <div className="card-body">
+                    <h4 className="mb-3">Acceso a Cuenta</h4>
+                    {error && <div className="alert alert-danger">{error}</div>}
+                    <form onSubmit={submit} noValidate>
+                        <CampoForm
+                            id="username"
+                            label="Usuario"
+                            type="text"
+                            autoComplete="username"
+                            maxLength={30}
                             value={form.username}
-                            onChange={(e) => setForm({ ...form, username: e.target.value })}
+                            onChange={cambiar('username')}
+                            error={errores.username}
                         />
-                    </div>
-                    <div className="mb-3">
-                        <label className="form-label">Contraseña</label>
-                        <input
-                            className="form-control"
+                        <CampoForm
+                            id="password"
+                            label="Contraseña"
                             type="password"
-                            required
+                            autoComplete="current-password"
+                            maxLength={10}
                             value={form.password}
-                            onChange={(e) => setForm({ ...form, password: e.target.value })}
+                            onChange={cambiar('password')}
+                            error={errores.password}
                         />
-                    </div>
-                    <button className="btn btn-dark w-100 fw-semibold" disabled={cargando}>
-                        {cargando ? 'Verificando...' : 'Iniciar sesión'}
-                    </button>
-                </form>
-
-                <div className="text-center mt-3 small">
-                    <div className="mb-1">
+                        <button type="submit" className="btn btn-primary w-100">Iniciar sesión</button>
+                    </form>
+                    <p className="small mt-3 mb-0">
                         ¿No tienes cuenta? <Link to="/registro">Regístrate</Link>
-                    </div>
-                    <Link to="/" className="text-decoration-none">← Volver al inicio</Link>
+                    </p>
                 </div>
             </div>
         </div>
